@@ -695,7 +695,7 @@ nav a.link{white-space:nowrap}
 
 <!-- ============ PIED DE PAGE ============ -->
 <style>
-footer{border-top:0;padding:36px 0 110px;color:var(--muted);font-size:.9rem}
+footer{border-top:0;padding:36px 0 36px;color:var(--muted);font-size:.9rem}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
 footer details{max-width:620px}
 .socs{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
@@ -707,12 +707,6 @@ footer summary{cursor:pointer;color:var(--text)}
 .legal b{color:var(--text)}
 .legal em{font-style:normal;color:var(--accent-text)}
 .legal p{max-width:none}
-.sticky{display:none}
-@media (max-width:720px){
-  .sticky{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(245,245,242,.97);border-top:1px solid var(--line)}
-  .sticky .btn{width:100%}
-}
-@media (min-width:721px){footer{padding-bottom:36px}}
 </style>
 <footer>
   <div class="wrap">
@@ -766,7 +760,6 @@ footer summary{cursor:pointer;color:var(--text)}
   footer .wrap{flex-direction:column}
 }
 </style>
-<div class="sticky"><a class="btn" data-cal href="#bilan">Réserver mon bilan offert</a></div>
 
 <script>
 /* ================================================================
