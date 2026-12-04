@@ -76,6 +76,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 nav{display:flex;align-items:center;gap:22px}
 nav a.link{font-size:.92rem;color:var(--muted);text-decoration:none}
 nav a.link:hover{color:var(--text)}
+nav a.link[aria-current="page"],.mnav a[aria-current="page"]{color:var(--accent-text)}
 
 header .btn{min-height:40px;padding:0 16px;font-size:.9rem;background:var(--text);border-color:var(--text);color:#fff}
 header .btn,.brand{white-space:nowrap}
@@ -104,11 +105,10 @@ nav a.link{white-space:nowrap}
     <a class="brand" href="#top">Tony <span>Coach</span></a>
     <nav>
       <a class="link" href="#pour-qui">Pour qui</a>
-      <a class="link" href="#methode">La méthode</a>
       <a class="link" href="#formules">Prix</a>
       <a class="link" href="#temoignages">Témoignages</a>
       <a class="link" href="#tony">Le coach</a>
-      <a class="link" href="#questions">FAQ</a>
+      <a class="link" href="explications.html">Explications</a>
       <a class="ico" data-soc="instagram" aria-label="Instagram" title="Instagram" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"></path></svg><span>Instagram</span></a>
       <a class="ico" data-soc="whatsapp" aria-label="WhatsApp" title="WhatsApp" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5A8.5 8.5 0 1 1 21 11.5z"></path></svg><span>WhatsApp</span></a>
       <a class="btn" data-cal href="#bilan">Bilan offert</a>
@@ -117,11 +117,10 @@ nav a.link{white-space:nowrap}
   </div>
   <div class="mnav" id="mnav" hidden>
     <a href="#pour-qui">Pour qui</a>
-    <a href="#methode">La méthode</a>
     <a href="#formules">Prix</a>
     <a href="#temoignages">Témoignages</a>
     <a href="#tony">Le coach</a>
-    <a href="#questions">FAQ</a>
+    <a href="explications.html">Explications</a>
     <p class="msoc"><a data-soc="instagram" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"></path></svg>Instagram</a><a data-soc="whatsapp" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5A8.5 8.5 0 1 1 21 11.5z"></path></svg>WhatsApp</a></p>
   </div>
 </header>
@@ -240,7 +239,7 @@ nav a.link{white-space:nowrap}
       <div><b>14 ans</b><span>en forces spéciales, opérateur puis instructeur</span></div>
       <div><b>50 élèves</b><span>accompagnés, dont plusieurs depuis plus de 4 ans</span></div>
       <div><b>Personal Trainer</b><span>certifié, coaching uniquement en visio</span></div>
-      <div><b>40 minutes</b><span>la séance, en direct avec Tony. <a href="#quarante">Pourquoi 40 minutes&nbsp;?</a></span></div>
+      <div><b>40 minutes</b><span>la séance, en direct avec Tony. <a href="explications.html#quarante">Pourquoi 40 minutes&nbsp;?</a></span></div>
     </div>
   </div></div>
 </section>
@@ -394,44 +393,7 @@ nav a.link{white-space:nowrap}
 .cmp .us .p{color:var(--text);border-top-color:rgba(20,20,22,.3)}
 @media (max-width:860px){.cmp{grid-template-columns:1fr}}
 </style>
-<section id="comparaison">
-  <div class="wrap">
-    <div class="eyebrow">Les autres solutions</div>
-    <h2 style="margin-top:14px">Une salle, une appli, un coach à domicile&nbsp;?</h2>
-    <div class="cmp">
-      <article>
-        <h3>Une salle ou une appli</h3>
-        <p class="th">Du temps perdu</p>
-        <ul>
-          <li>Vous ne savez pas quoi faire, ni dans quel ordre.</li>
-          <li>Personne ne vous accompagne.</li>
-          <li>Personne ne remarque si vous arrêtez.</li>
-        </ul>
-      </article>
-      <article>
-        <h3>Un coach à domicile</h3>
-        <p class="th">Accompagné, mais rigide et cher</p>
-        <ul>
-          <li>Quelqu'un est avec vous, en personne.</li>
-          <li>Peu de souplesse : un lieu et un créneau fixes.</li>
-        </ul>
-        <div class="p">50 à 90 € la séance en France, selon la ville</div>
-        <a class="src" href="https://businessornot.fr/creation-entreprise/coach-sportif-a-domicile-en-2026-combien-facturer-une-seance-individuelle" target="_blank" rel="noopener">Source : Business or Not, septembre 2026</a>
-      </article>
-      <article class="us">
-        <svg class="cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l15 8.5-6.3 1.7L11.5 20z" fill="#141416" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"></path></svg>
-        <h3>Tony</h3>
-        <p class="th">Le meilleur des deux mondes</p>
-        <ul>
-          <li>Un coach qui vous suit, sans les contraintes du présentiel.</li>
-          <li>Votre temps et votre budget optimisés.</li>
-          <li>Des résultats visibles et durables.</li>
-        </ul>
-        <div class="p">À partir de 32 € la séance</div>
-      </article>
-    </div>
-  </div>
-</section>
+
 
 <!-- ============ 3. LA MÉTHODE ============ -->
 <style>
@@ -475,62 +437,7 @@ nav a.link{white-space:nowrap}
   .pillars article,.pillars article+article{padding:24px 0;border-right:0;border-bottom:1px solid var(--line)}
 }
 </style>
-<section id="methode">
-  <div class="wrap">
-    <div class="eyebrow">La méthode</div>
-    <h2 style="margin-top:14px">Trois principes, appliqués chaque semaine.</h2>
-    <div class="pillars">
-      <article>
-        <div class="n">01</div>
-        <h3>Discipline</h3>
-        <p>Un programme écrit chaque semaine. Vous savez ce que vous avez à faire et quand. Rien n'est laissé à l'improvisation.</p>
-        <p class="gain">Vous n'avez plus à décider quoi faire. Vous exécutez.</p>
-      </article>
-      <article>
-        <div class="n">02</div>
-        <h3>Suivi quotidien</h3>
-        <p>Tony vous suit chaque jour sur WhatsApp. Une question, un contretemps, une baisse de régime : vous avez une réponse le jour même.</p>
-        <p class="gain">Vous ne restez jamais seul avec une semaine ratée.</p>
-      </article>
-      <article>
-        <div class="n">03</div>
-        <h3>Adaptation partout</h3>
-        <p>Hôtel, voyage, pas de matériel, blessure : le programme change, le cap reste.</p>
-        <p class="gain">Un déplacement ne casse plus votre rythme.</p>
-      </article>
-    </div>
-    <p class="one">Une semaine chargée n'efface rien. Le programme de la suivante en tient compte.</p>
-    <p class="lead" style="margin-top:8px">Sport, objectifs, progression, nutrition : un seul interlocuteur.</p>
-    <!-- Échanges réels de la conversation de Quentin avec Tony : messages entiers, dans l'ordre, sans retouche. -->
-    <div class="phones">
-      <figure class="phone">
-        <div class="scr">
-          <div class="sb"><span>16:09</span><i aria-hidden="true"></i><span class="bat" aria-hidden="true"></span></div>
-          <div class="hd"><svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="#141416" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2L2 10l8 8"></path></svg><img class="av" src="data:image/jpeg;base64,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" alt="" width="36" height="36"><div><b>Tony Coach</b><small>en ligne</small></div></div>
-          <div class="th"><span class="dt">29 déc. 2023</span><p class="b e">Quoi qu’il arrive, je veux bien que tu m’envoies une séance poids du corps (même si c’est juste dans un message, genre course abso pompe …)<time>12:06</time></p><p class="b t">Oui bien sur<time>13:28</time></p><p class="b t">10 sets de pompe entre chaque set 15s<time>13:44</time></p><p class="b t">5 sets de 20 et 4 de 15 et 1 jusqu&#x27;à failur<time>13:45</time></p><p class="b t">7 sets d&#x27;abdo entre chaque set 20s chaque set 15<time>13:45</time></p><p class="b t">4 sets de pull ups chaque set 3<time>13:45</time></p><p class="b t">S&#x27;il te plaît on doit faire ça au minimum<time>16:06</time></p><p class="b e">Ok ça marche<time>16:08</time></p><p class="b e">Je fais ça<br>Je te dis ce que ça a donné<time>16:08</time></p><p class="b t">Ok!<time>16:08</time></p></div>
-          <div class="in" aria-hidden="true"><span>Message</span></div>
-        </div>
-      </figure>
-      <figure class="phone">
-        <div class="scr">
-          <div class="sb"><span>11:25</span><i aria-hidden="true"></i><span class="bat" aria-hidden="true"></span></div>
-          <div class="hd"><svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="#141416" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2L2 10l8 8"></path></svg><img class="av" src="data:image/jpeg;base64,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" alt="" width="36" height="36"><div><b>Tony Coach</b><small>en ligne</small></div></div>
-          <div class="th"><span class="dt">26 janv. 2024</span><p class="b e">sinon tu peux m’envoyer un entrainement et je me débrouille tout seul demain<time>12:26</time></p><p class="b t">Tu peux 18h?<time>12:27</time></p><p class="b e">nan j’ai un rendez-vous client pile à 18h ...<time>12:33</time></p><p class="b e">mais sinon on fait juste dimanche ensemble, et on fait 3 entrainement semaine pro<time>12:33</time></p><p class="b t">Ok mon ami on fera ca<time>12:53</time></p><span class="dt">27 janv. 2024</span><p class="b t doc"><span class="fi" aria-hidden="true">PDF</span><span><b>Quentin - S21 c.pdf</b><small>1 page · PDF</small></span><time>11:31</time></p><p class="b e">merci !<time>11:31</time></p><p class="b e">j’essaie de caser ça en début d’aprèm<time>11:31</time></p><p class="b t">Ok mon ami<time>11:32</time></p><span class="dt">28 janv. 2024</span><p class="b t">Salut mon ami<time>10:02</time></p><p class="b t">17h?<time>10:02</time></p><p class="b e">Yes would work<time>11:24</time></p></div>
-          <div class="in" aria-hidden="true"><span>Message</span></div>
-        </div>
-      </figure>
-      <figure class="phone">
-        <div class="scr">
-          <div class="sb"><span>21:38</span><i aria-hidden="true"></i><span class="bat" aria-hidden="true"></span></div>
-          <div class="hd"><svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="#141416" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2L2 10l8 8"></path></svg><img class="av" src="data:image/jpeg;base64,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" alt="" width="36" height="36"><div><b>Tony Coach</b><small>en ligne</small></div></div>
-          <div class="th"><span class="dt">28 sept. 2024</span><p class="b t">Tu sens.de la douleur?<time>12:00</time></p><p class="b e">Nan honnêtement ça va<time>12:00</time></p><p class="b e">C’est bon pour les 5x20 abs<time>12:00</time></p><p class="b e">Avec les 5kg<time>12:00</time></p><p class="b e">Plutôt easy<time>12:00</time></p><p class="b t">Bravo very good<time>12:01</time></p><p class="b t">On commencera avec les 10<time>12:01</time></p><span class="dt">29 sept. 2024</span><p class="b t doc"><span class="fi" aria-hidden="true">PDF</span><span><b>Quentin - S57.pdf</b><small>3 pages · PDF</small></span><time>19:10</time></p><p class="b t">Après chaque jours 5 sets x 15 avec 10 kg<time>20:33</time></p><p class="b t">Abdo<time>20:33</time></p><p class="b t">Et 2 jours treadmill incline 4km marche rapide<time>20:34</time></p><p class="b e">Ok sir<time>20:52</time></p><p class="b t">🙏<time>21:37</time></p></div>
-          <div class="in" aria-hidden="true"><span>Message</span></div>
-        </div>
-      </figure>
-    </div>
-    <p class="phones-cap">Échanges réels entre Tony et un élève, reproduits tels quels.</p>
-  </div>
-</section>
+
 
 <!-- ============ POURQUOI 40 MINUTES ============ -->
 <style>
@@ -549,29 +456,7 @@ nav a.link{white-space:nowrap}
 @media (max-width:860px){.q40-split{grid-template-columns:1fr;gap:28px}.q40-say{padding:28px 22px}}
 @media (max-width:560px){.q40{font-size:.74rem;height:64px}.q40 div{padding:0 3px;hyphens:auto;overflow-wrap:anywhere}.q40 .m{font-size:1rem}}
 </style>
-<section id="quarante">
-  <div class="wrap">
-    <div class="eyebrow">Pourquoi 40 minutes</div>
-    <h2 style="margin-top:14px">La bonne durée pour un agenda chargé.</h2>
-    <div class="q40" role="img" aria-label="Une séance de 40 minutes : échauffement, travail, retour au calme">
-      <div class="w" style="flex-grow:.75">Échauffement</div><div class="m">Travail</div><div class="w" style="flex-grow:.5">Retour au calme</div>
-    </div>
-    <p class="q40-cap">40 minutes, échauffement et retour au calme compris.</p>
-    <div class="split q40-split" style="margin-top:44px">
-      <div class="q40-say">
-        <p class="big">Assez long pour progresser vite.<br><span>Assez court pour tenir chaque semaine.</span></p>
-        <p class="lead">Malgré l'entreprise, les rendez-vous, la vie sociale et la famille. Une séance plus longue finit par sauter dès que la journée se tend. Celle-ci tient dans votre agenda, et c'est la régularité qui fait les progrès.</p>
-      </div>
-      <div>
-        <ul class="rows ill">
-          <li><span class="ic" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"></circle><path d="M12 13.5V9.5M9.5 2.5h5M12 2.5V6M18.5 6.5l1.5-1.5"></path></svg></span><b>Tout est dans les 40 minutes</b><span>L'échauffement et le retour au calme font partie de la séance. Rien à ajouter avant ni après.</span></li>
-          <li><span class="ic" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.5 2"></path></svg></span><b>Une heure, tout compris</b><span>Vous vous changez, vous faites votre séance, vous prenez une douche, vous retournez travailler.</span></li>
-          <li><span class="ic" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7-6.2 7-11.5a7 7 0 0 0-14 0c0 5.3 7 11.5 7 11.5z"></path><circle cx="12" cy="10" r="2.6"></circle></svg></span><b>Aucun trajet</b><span>La séance a lieu là où vous êtes : au bureau, chez vous ou à l'hôtel.</span></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <!-- ============ COMMENT ÇA DÉMARRE ============ -->
 <style>
@@ -765,50 +650,7 @@ nav a.link{white-space:nowrap}
 .faq p{padding:0 0 22px;color:var(--muted)}
 .faq em{font-style:normal;color:var(--accent-text);font-size:.9em}
 </style>
-<section id="questions">
-  <div class="wrap">
-    <div class="eyebrow">Questions fréquentes</div>
-    <h2 style="margin-top:14px">Ce qu'on nous demande avant de commencer.</h2>
-    <div class="faq">
-      <details open>
-        <summary>Puis-je avoir une facture au nom de ma société ?</summary>
-        <p>Oui. Sur demande, la facture est établie au nom de votre société.</p>
-      </details>
-      <details>
-        <summary>Faut-il du matériel ?</summary>
-        <p>Aucun matériel n'est nécessaire pour commencer. Le programme s'adapte à ce que vous avez. Une salle de temps en temps aide à progresser, sans être indispensable.</p>
-      </details>
-      <details>
-        <summary>Je voyage beaucoup. Comment ça se passe ?</summary>
-        <p>Les séances se font où vous êtes. En déplacement, le programme est adapté à l'hôtel ou sans matériel.</p>
-      </details>
-      <details>
-        <summary>Dans quelles langues Tony coache-t-il ?</summary>
-        <p>En français, en libanais et en anglais. L'anglais et le libanais sont ses langues maternelles : il coache en français tous les jours, avec un accent.</p>
-      </details>
-      <details>
-        <summary>Comment se déroule une séance ?</summary>
-        <p>En visio, en direct avec Tony, sur Google Meet en général ou sur l'outil que vous préférez. Une séance dure 40 minutes.</p>
-      </details>
-      <details>
-        <summary>Je n'ai pas fait de sport depuis des années. Est-ce un problème ?</summary>
-        <p>Non. Le bilan sert à partir de votre niveau réel.</p>
-      </details>
-      <details>
-        <summary>Que se passe-t-il si je dois annuler une séance ?</summary>
-        <p>Vous pouvez annuler une séance jusqu'à 24 heures à l'avance. Passé ce délai, elle est due.</p>
-      </details>
-      <details>
-        <summary>Quelle différence avec une application ?</summary>
-        <p>Une application ne sait pas que votre semaine a changé. Tony, si.</p>
-      </details>
-      <details>
-        <summary>Comment arrêter ?</summary>
-        <p>Les formules mensuelles engagent pour un mois, payé d'avance. Vous pouvez arrêter à tout moment : il suffit de ne pas renouveler le mois suivant.</p>
-      </details>
-    </div>
-  </div>
-</section>
+
 
 <!-- ============ 8. BILAN OFFERT ============ -->
 <style>
@@ -967,6 +809,7 @@ var CONFIG = {
     });
     // Agenda intégré : le script officiel de cal.com ajuste lui-même la hauteur, sans barre de défilement interne.
     var slot = document.getElementById("cal-slot");
+    if (slot) {
     slot.className = "cal-box"; slot.textContent = "";
     var holder = document.createElement("div"); holder.id = "cal-inline"; slot.appendChild(holder);
     var alt = document.createElement("p"); alt.className = "cal-alt";
@@ -988,6 +831,7 @@ var CONFIG = {
       var cio = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { startCal(); cio.disconnect(); } }, { rootMargin: "900px 0px" });
       cio.observe(slot);
     } else startCal();
+    }
   }
 
   // Carrousel « En trois images » : défile seul, s'arrête dès qu'on le manipule, reprend après 30 secondes.
