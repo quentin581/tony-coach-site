@@ -96,7 +96,7 @@ nav a.link{white-space:nowrap}
 .mnav{position:absolute;left:0;right:0;top:100%;background:var(--ink);border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(20,20,22,.12);padding:4px 20px 14px;display:flex;flex-direction:column}
 .mnav[hidden]{display:none}
 .mnav a{padding:15px 0;border-bottom:1px solid var(--line);font:700 1.45rem/1 var(--display);text-transform:uppercase;text-decoration:none;color:var(--text)}
-.mnav a:last-child{border-bottom:0}
+.mnav>a:last-of-type{border-bottom:0}
 @media (max-width:1020px){nav a.link,nav a.ico{display:none}.burger{display:inline-flex}nav{gap:10px}}
 @media (min-width:1021px){.mnav{display:none}}
 </style>
