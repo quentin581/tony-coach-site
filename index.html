@@ -816,9 +816,15 @@ nav a.link{white-space:nowrap}
 .bilan .lead,.bilan .not{color:#d2d0ca}
 .bilan .eyebrow{color:var(--accent)}
 .bilan .rows,.bilan .rows li{border-color:#3a3a3f}
-.bilan-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.bilan-grid{display:grid;grid-template-columns:1fr;gap:34px}
+.bilan-grid>div:first-child{max-width:760px}
 #cal-slot{min-height:320px}
-#cal-slot iframe{width:100%;height:680px;border:0;background:#fff}
+.cal-box{position:relative;background:#fff;border-radius:18px;padding:10px;min-height:520px;overflow:hidden}
+.cal-box::before{content:"Chargement de l\2019 agenda\2026";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#6a6a70;font-size:.95rem}
+#cal-inline{position:relative;width:100%}
+#cal-inline iframe{width:100%;border:0}
+.cal-alt{margin-top:-18px;font-size:.9rem;color:#d2d0ca;max-width:none}
+.cal-alt a{color:#fff}
 #cal-slot.todo{color:var(--muted)}
 @media (max-width:860px){.bilan-grid{grid-template-columns:1fr;gap:28px}}
 </style>
@@ -959,12 +965,29 @@ var CONFIG = {
     document.querySelectorAll("[data-cal]").forEach(function (a) {
       a.href = CONFIG.calUrl; a.target = "_blank"; a.rel = "noopener";
     });
+    // Agenda intégré : le script officiel de cal.com ajuste lui-même la hauteur, sans barre de défilement interne.
     var slot = document.getElementById("cal-slot");
-    var c = document.createElement("iframe");
-    c.src = CONFIG.calUrl + (CONFIG.calUrl.indexOf("?") > -1 ? "&" : "?") + "embed=true&theme=light";
-    c.title = "Réserver le bilan offert";
-    c.loading = "lazy";
-    slot.className = ""; slot.textContent = ""; slot.appendChild(c);
+    slot.className = "cal-box"; slot.textContent = "";
+    var holder = document.createElement("div"); holder.id = "cal-inline"; slot.appendChild(holder);
+    var alt = document.createElement("p"); alt.className = "cal-alt";
+    var al = document.createElement("a"); al.href = CONFIG.calUrl; al.target = "_blank"; al.rel = "noopener"; al.textContent = "Ouvrir la page de réservation";
+    alt.appendChild(document.createTextNode("L'agenda ne s'affiche pas ? ")); alt.appendChild(al);
+    slot.parentNode.insertBefore(alt, slot.nextSibling);
+    var calLink = CONFIG.calUrl.replace(/^https?:\/\/(app\.)?cal\.com\//, "").replace(/[?#].*$/, "");
+    var started = false;
+    function startCal() {
+      if (started) return; started = true;
+      try {
+        (function (C, A, L) { var p = function (a, ar) { a.q.push(ar); }; var d = C.document; C.Cal = C.Cal || function () { var cal = C.Cal; var ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { var api = function () { p(api, arguments); }; var namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+        Cal("init", "bilan", { origin: "https://cal.com" });
+        Cal.ns.bilan("inline", { elementOrSelector: "#cal-inline", calLink: calLink, config: { layout: "month_view", theme: "light" } });
+        Cal.ns.bilan("ui", { theme: "light", hideEventTypeDetails: false, layout: "month_view" });
+      } catch (e) {}
+    }
+    if ("IntersectionObserver" in window) {
+      var cio = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { startCal(); cio.disconnect(); } }, { rootMargin: "900px 0px" });
+      cio.observe(slot);
+    } else startCal();
   }
 
   // Carrousel « En trois images » : défile seul, s'arrête dès qu'on le manipule, reprend après 30 secondes.
