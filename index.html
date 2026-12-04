@@ -582,6 +582,7 @@ nav a.link{white-space:nowrap}
 .testi{margin-top:40px;display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
 .testi figure{margin:0;grid-column:span 2}
 .testi figure:nth-child(-n+2){grid-column:span 3}
+.testi .tvid{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#141416}
 .testi figcaption{margin-top:10px;font-size:.9rem;color:var(--muted)}
 @media (max-width:860px){.testi{grid-template-columns:1fr}.testi figure,.testi figure:nth-child(-n+2){grid-column:auto}}
 </style>
@@ -590,7 +591,7 @@ nav a.link{white-space:nowrap}
     <div class="eyebrow">Témoignages</div>
     <h2 style="margin-top:14px">Ce qu'en disent ses élèves.</h2>
     <div class="testi" id="testi">
-      <figure><div class="todo video"><b>À compléter</b>Témoignage vidéo 1</div><figcaption>Prénom, fonction, élève depuis… : à compléter</figcaption></figure>
+      <figure><video class="tvid" controls playsinline preload="none" poster="videos/temoignage-quentin.jpg" width="960" height="540"><source src="videos/temoignage-quentin.mp4" type="video/mp4"></video><figcaption>Quentin, 37 ans, dirigeant, élève de Tony depuis plus de 3 ans.</figcaption></figure>
       <figure><div class="todo video"><b>À compléter</b>Témoignage vidéo 2</div><figcaption>Prénom, fonction, élève depuis… : à compléter</figcaption></figure>
       <figure><div class="todo video"><b>À compléter</b>Témoignage vidéo 3</div><figcaption>Prénom, fonction, élève depuis… : à compléter</figcaption></figure>
       <figure><div class="todo video"><b>À compléter</b>Témoignage vidéo 4</div><figcaption>Prénom, fonction, élève depuis… : à compléter</figcaption></figure>
