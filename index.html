@@ -582,6 +582,10 @@ nav a.link{white-space:nowrap}
 .testi .tvid{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#141416}
 .testi figcaption{margin-top:10px;font-size:.9rem;color:var(--muted)}
 @media (max-width:860px){.testi{grid-template-columns:1fr}.testi figure,.testi figure:nth-child(-n+2){grid-column:auto}}
+/* Emplacements de témoignage sans vidéo : masqués tant qu'aucune vidéo n'y est branchée. Ils réapparaissent seuls dès qu'un identifiant est renseigné dans CONFIG.testimonials. */
+.testi figure:has(> .todo){display:none}
+@media (min-width:861px){.testi:not(:has(figure > .video:not(.todo))) figure:first-child{grid-column:1 / span 4}}
+.testi:not(:has(figure > .video:not(.todo))) figure:first-child{flex-basis:100%}
 </style>
 <section id="temoignages">
   <div class="wrap">
