@@ -585,7 +585,19 @@ nav a.link{white-space:nowrap}
 /* Emplacements de témoignage sans vidéo : masqués tant qu'aucune vidéo n'y est branchée. Ils réapparaissent seuls dès qu'un identifiant est renseigné dans CONFIG.testimonials. */
 .testi figure:has(> .todo){display:none}
 @media (min-width:861px){.testi:not(:has(figure > .video:not(.todo))) figure:first-child{grid-column:1 / span 4}}
-.testi:not(:has(figure > .video:not(.todo))) figure:first-child{flex-basis:100%}
+.testi:not(:has(figure > .video:not(.todo))):not(:has(figure.vert)) figure:first-child{flex-basis:100%}
+/* Témoignage filmé à la verticale (téléphone) : sur grand écran, il se place à côté du premier et prend la même hauteur, recadré sur le visage ; sur mobile, les deux vidéos s'empilent et celle-ci passe au format carré. */
+@media (min-width:701px){
+  .testi:has(figure.vert){grid-template-columns:repeat(6,1fr)}
+  .testi:has(figure.vert) figure:first-child{grid-column:1 / span 4}
+  .testi figure.vert{grid-column:span 2;display:flex;flex-direction:column}
+  .testi figure.vert .tvid{flex:1 1 0;height:0;min-height:0;aspect-ratio:auto;object-fit:cover;object-position:50% 30%}
+}
+@media (max-width:700px){
+  .testi:has(figure.vert){flex-direction:column;overflow-x:visible;scroll-snap-type:none;gap:22px;padding-bottom:0}
+  .testi:has(figure.vert) figure{flex:0 0 auto}
+  .testi figure.vert .tvid{aspect-ratio:1/1;object-fit:cover;object-position:50% 30%}
+}
 </style>
 <section id="temoignages">
   <div class="wrap">
@@ -593,7 +605,7 @@ nav a.link{white-space:nowrap}
     <h2 style="margin-top:14px">Ce qu'en disent ses élèves.</h2>
     <div class="testi" id="testi">
       <figure><video class="tvid" controls playsinline preload="none" poster="videos/temoignage-quentin.jpg" width="960" height="540"><source src="videos/temoignage-quentin.mp4" type="video/mp4"></video><figcaption>Quentin, 37 ans, dirigeant, élève de Tony depuis plus de 3 ans.</figcaption></figure>
-      <figure><div class="todo video"><b>À compléter</b>Témoignage vidéo 2</div><figcaption>Prénom, fonction, élève depuis… : à compléter</figcaption></figure>
+      <figure class="vert"><video class="tvid" controls playsinline preload="none" poster="videos/temoignage-adam.jpg" width="576" height="720"><source src="videos/temoignage-adam.mp4" type="video/mp4"></video><figcaption>Adam, élève de Tony depuis 2 ans.</figcaption></figure>
       <figure><div class="todo video"><b>À compléter</b>Témoignage vidéo 3</div><figcaption>Prénom, fonction, élève depuis… : à compléter</figcaption></figure>
       <figure><div class="todo video"><b>À compléter</b>Témoignage vidéo 4</div><figcaption>Prénom, fonction, élève depuis… : à compléter</figcaption></figure>
       <figure><div class="todo video"><b>À compléter</b>Témoignage vidéo 5</div><figcaption>Prénom, fonction, élève depuis… : à compléter</figcaption></figure>
